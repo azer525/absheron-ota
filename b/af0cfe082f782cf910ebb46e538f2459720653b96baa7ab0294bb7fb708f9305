@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310171e' rx='10'/%3E%3Cpath fill='%23ffbd48' d='M4 54 30 10H46L57 54H43L41 47H23L19 54ZM29 36H39L36 23Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <title>Abşeron</title>
+  <script type="module" crossorigin src="./assets/index-mmeQsy5S.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xQ5HSwWk.css">
+</head>
+<body class="menu">
+  <canvas id="c" aria-label="Abşeron"></canvas>
+  <div class="h" id="fps"></div>
+  <div class="h" id="money"></div>
+  <div class="h" id="stars"></div>
+  <canvas class="h" id="mm" width="330" height="330" aria-label="Kiçik xəritə"></canvas>
+  <div class="h" id="hp" aria-label="Sağlamlıq"><i></i></div>
+  <div class="h" id="spd"></div>
+  <canvas id="dash" aria-hidden="true"></canvas>
+  <div class="h" id="place"></div>
+  <div class="h" id="radio" role="status"></div>
+  <div class="h" id="ptt" role="status"></div>
+  <div class="h" id="task"></div>
+  <div class="h" id="tip"></div>
+  <div class="h" id="big" role="status"></div>
+  <section id="pump" hidden aria-label="Yanacaq doldurma"><h2></h2><p class="ask" role="status"></p><div class="gr" role="group" aria-label="Benzin növü"></div><button id="pam"><span>Miqdar</span><span></span></button><dl class="sum"><dt>Litr</dt><dd class="lt"></dd><dt>Məbləğ</dt><dd class="az"></dd><dt>Bakda</dt><dd class="tk"></dd></dl><button id="pgo"></button><button id="pno">Ləğv et</button></section>
+  <canvas id="map" aria-label="Xəritə"></canvas>
+  <div id="maph">
+    <span><kbd>Klik</kbd> Nöqtə qoy</span>
+    <span class="map-extra"><kbd>Sürüklə</kbd> Xəritəni hərəkət etdir</span>
+    <span class="map-extra"><kbd>Təkər</kbd> Miqyası dəyiş</span>
+    <span><kbd>/</kbd> Axtar</span>
+    <span><kbd>Esc</kbd> Bağla</span>
+    <span class="map-touch">Nöqtə qoymaq üçün xəritəyə toxun</span>
+  </div>
+
+  <div id="start">
+    <!-- Açılış səhnəsi yalnız oyun yüklənərkən görünür. -->
+    <svg id="coast" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x2="0" y2="1">
+          <stop stop-color="#122437"/><stop offset=".44" stop-color="#506174"/>
+          <stop offset=".66" stop-color="#cc8172"/><stop offset=".76" stop-color="#ffc577"/>
+          <stop offset="1" stop-color="#2d3945"/>
+        </linearGradient>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="#304051"/><stop offset="1" stop-color="#0a131f"/>
+        </linearGradient>
+        <linearGradient id="glass">
+          <stop stop-color="#263442"/><stop offset=".48" stop-color="#132437"/>
+          <stop offset=".84" stop-color="#344255"/><stop offset="1" stop-color="#aa7267"/>
+        </linearGradient>
+        <pattern id="lights" width="31" height="11" patternUnits="userSpaceOnUse">
+          <path stroke="#ffd295" d="M0 1h1m4 0h1m8 0h2m9 0h2M6 6h1m3 0h3m8 0h1m6 0h1"/>
+        </pattern>
+        <path id="flame" d="M0 0C-5-76 92-129 52-205C113-158 119-52 89 0Z"/>
+        <path id="skyline" d="M320 458V429h25v-26h18v12h19v-6h24v14h11v-18h20v-11h30v20h8v-37h18v32h24v-18h17v10h32v-13h27v9h8v-18h33v27h39v-19h16v11h29v-19h16v26h36v-9h12v-15h29v19h20v-10h17v13h23v-18h24v30h15v-10h29v-14h22v12h29v55Z"/>
+      </defs>
+      <path fill="url(#dusk)" d="M0 0h1000v600H0z"/>
+      <g fill="none" stroke="#f9deb5" stroke-linecap="round" stroke-width="1.4" opacity=".68">
+        <path d="M795 208q5-1 8 3 3-6 10-6m19-17q4-1 6 2 3-5 7-5m-28 37q3-1 5 2 3-5 7-5"/>
+      </g>
+      <circle cx="837" cy="325" r="46" fill="#ffe3a6"/>
+      <path fill="#5a505a" d="M0 355Q270 333 440 375L520 392L644 357L726 359Q803 383 1000 367V480H0Z"/>
+      <path fill="#313a47" d="M0 382L314 356L433 398L571 354L701 342L795 383L904 385L1000 375V480H0Z"/>
+      <g transform="translate(463 351)" fill="#1c2938">
+        <path d="M-7 0L-3-81H3L7 0ZM-13-94H13L10-83L0-78L-10-83ZM-7-96V-100H7V-96Z"/>
+        <path stroke="#1c2938" stroke-width="2" d="M0-99V-143"/>
+      </g>
+      <g fill="url(#glass)" stroke="#172638" stroke-width="1.5">
+        <use href="#flame" transform="translate(632 361) scale(.87 1.01)"/>
+        <use href="#flame" transform="translate(703 374) scale(.84 .8)"/>
+        <use href="#flame" transform="translate(665 372) scale(-.86 .9)"/>
+      </g>
+      <g fill="url(#lights)" opacity=".28">
+        <use href="#flame" transform="translate(632 361) scale(.87 1.01)"/>
+        <use href="#flame" transform="translate(703 374) scale(.84 .8)"/>
+        <use href="#flame" transform="translate(665 372) scale(-.86 .9)"/>
+      </g>
+      <path fill="#1b2a39" d="M0 377L219 388L464 337L553 351L613 341L753 351L863 389L1000 405V470H0Z"/>
+      <use href="#skyline" fill="#111f30"/><use href="#skyline" fill="url(#lights)" opacity=".5"/>
+      <path fill="url(#water)" d="M0 446H1000V600H0Z"/>
+      <path class="glint" stroke="#ffca83" opacity=".8" d="M431 443h473m-350 8h12m83 1h63m72 0h66m-30 4h48m-54 3h37m-30 4h39m-43 4h22m-39 6h32m-8 8h30m-19 9h15"/>
+    </svg>
+    <div id="pane">
+      <div class="identity">
+        <h1 aria-label="Abşeron">
+          <svg viewBox="0 0 471 85" fill="currentColor" aria-hidden="true">
+            <g fill-rule="evenodd" transform="translate(12 0) skewX(-10)">
+              <path fill="var(--gold)" d="M0 66 23 0H48L71 66H51L48 55H23L19 66ZM27 41H43L35 16Z"/>
+              <path d="M75 0H119L132 11V27L126 32L134 39V55L122 66H75ZM94 14V26H112L115 23V17L112 14ZM94 39V52H113L116 49V42L113 39Z"/>
+              <path d="M153 0H199V15H161L158 18V23L161 26H187L199 37V55L187 66H139V51H177L180 48V44L177 41H152L140 30V12Z"/>
+              <path fill="var(--gold)" d="M161 69H179L176 77L168 84H155L164 76H159Z"/>
+              <path d="M206 0H259V15H225V26H255V40H225V51H259V66H206Z"/>
+              <path d="M266 0H312L325 12V34L315 43L328 66H307L296 46H285V66H266ZM285 15V31H303L306 28V18L303 15Z"/>
+              <path d="M344 0H381L393 12V54L381 66H344L332 54V12ZM355 15L351 19V47L355 51H370L374 47V19L370 15Z"/>
+              <path d="M401 0H420L442 35V0H460V66H442L419 31V66H401Z"/>
+            </g>
+          </svg>
+        </h1>
+        <div class="location">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+          <p id="where"></p>
+        </div>
+      </div>
+      <div class="launch">
+        <div id="whoslot">
+          <div class="section-label">Personajını seç</div>
+          <div id="who" role="group" aria-label="Personaj seç"></div>
+        </div>
+        <button id="go" disabled>Yüklənir…</button>
+        <div id="alt"><button id="cont" type="button" hidden>Qaldığım yerdən davam</button><button id="gyd" type="button" hidden>Hava limanından başla</button></div>
+        <div id="sec">
+          <button data-open="wear" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 2 6l1.6 5.3 2.4-.8V21h12V10.5l2.4.8L22 6l-6.5-3a3.5 3.5 0 0 1-7 0Z"/></svg>Geyim</button>
+          <button data-open="game" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>Ayarlar</button>
+        </div>
+        <div id="more">
+          <button data-open="keys" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2M8.5 9h.2M12 9h.2M15.5 9h.2M19 9h.2M5 12h.2M8.5 12h.2M12 12h.2M15.5 12h.2M19 12h.2M8 15h8"/></svg>İdarəetmə</button>
+          <button data-d="credits"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></svg>Müəlliflər</button>
+        </div>
+      </div>
+      <div id="net" role="status"></div>
+      <div class="spin-hint">
+        <svg class="icon" viewBox="0 0 40 24" aria-hidden="true"><path d="M9 9.5 5.5 13 9 16.5M5.5 13H12m19-3.5 3.5 3.5-3.5 3.5m3.5-3.5H28"/><rect x="14" y="2" width="12" height="20" rx="6"/><path d="M20 6v3"/></svg>
+        Personajı çevirmək üçün sürüklə
+      </div>
+    </div>
+    <section id="set" hidden aria-label="Ayarlar">
+      <header>
+        <h2>Ayarlar</h2>
+        <button id="setx">Bağla <kbd>Esc</kbd></button>
+      </header>
+      <div id="tabs" role="tablist" aria-label="Ayar bölmələri">
+        <button role="tab" data-t="who" aria-controls="p-who">Personaj</button>
+        <button role="tab" data-t="wear" aria-controls="p-wear">Geyim</button>
+        <button role="tab" data-t="game" aria-controls="p-game">Oyun</button>
+        <button role="tab" data-t="keys" aria-controls="p-keys">İdarəetmə</button>
+      </div>
+      <div id="setb">
+        <p id="setmsg" role="status"></p>
+        <div id="p-who" role="tabpanel"></div>
+        <div id="p-wear" role="tabpanel"></div>
+        <div id="p-game" role="tabpanel">
+          <label for="ovol">Səs<output id="ovolv" for="ovol"></output></label>
+          <input id="ovol" type="range" min="0" max="100" step="5">
+          <label for="osen">Siçan həssaslığı<output id="osenv" for="osen"></output></label>
+          <input id="osen" type="range" min="30" max="250" step="10">
+          <h3>Radio<output id="rst"></output></h3>
+          <div id="rad"><button id="rtog" aria-pressed="false">Radionu aç</button><button id="rprev" aria-label="Əvvəlki stansiya">‹</button><select id="rsel" aria-label="Radio stansiyası"></select><button id="rnext" aria-label="Növbəti stansiya">›</button></div>
+          <label for="orad">Radionun səsi<output id="oradv" for="orad"></output></label>
+          <input id="orad" type="range" min="0" max="100" step="5">
+          <h3 id="oqh">Qrafika</h3>
+          <div id="oq" class="opts eye" role="group" aria-labelledby="oqh">
+            <button data-q="auto">Avtomatik</button>
+            <button data-q="ultra">Ultra</button>
+            <button data-q="high">Yüksək</button>
+            <button data-q="medium">Orta</button>
+            <button data-q="low">Sürətli</button>
+          </div>
+        </div>
+        <div id="p-keys" role="tabpanel">
+          <dl>
+            <dt><kbd>WASD</kbd></dt><dd>Hərəkət et və ya maşını sür</dd>
+            <dt><kbd>Siçan</kbd></dt><dd>Kameranı çevir</dd>
+            <dt><kbd>E</kbd></dt><dd>Maşına min və ya düş</dd>
+            <dt><kbd>Boşluq</kbd></dt><dd>Əl əyləcini çək və ya tullan</dd>
+            <dt><kbd>Shift</kbd></dt><dd>Qaç</dd>
+            <dt><kbd>M</kbd></dt><dd>Xəritəni aç və ya bağla</dd>
+            <dt><kbd>/</kbd></dt><dd>Xəritədə məkan və ya küçə axtar</dd>
+            <dt><kbd>Home</kbd></dt><dd>Xəritədə öz mövqeyinə qayıt</dd>
+            <dt><kbd>B</kbd></dt><dd>Ən yaxın yanacaq məntəqəsinə yol göstər</dd>
+            <dt><kbd>Enter</kbd></dt><dd>Yanacaq doldur və ya tapşırığa başla</dd>
+            <dt><kbd>T</kbd></dt><dd>Taksi işinə başla və ya işi bitir</dd>
+            <dt><kbd>1</kbd> <kbd>3</kbd></dt><dd>Sol və sağ dönmə işığı (döngədə özü də yanır)</dd>
+            <dt><kbd>2</kbd></dt><dd>Qəza işığını yandır və ya söndür</dd>
+            <dt><kbd>H</kbd></dt><dd>Siqnal ver</dd>
+            <dt><kbd>P</kbd></dt><dd>Oyun və ya xəritə kadrını PNG kimi saxla</dd>
+            <dt><kbd>Q</kbd></dt><dd>Radionu aç və ya bağla</dd>
+            <dt><kbd>Z</kbd> <kbd>X</kbd></dt><dd>Radio stansiyasını dəyiş</dd>
+            <dt><kbd>N</kbd></dt><dd>Gecə və gündüzü dəyiş</dd>
+            <dt><kbd>R</kbd></dt><dd>Maşını düzəlt</dd>
+            <dt><kbd>G</kbd></dt><dd>Dostunun yanına keç</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Ayarları aç və ya bağla</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+  <dialog id="credits" closedby="any" aria-labelledby="creditsh">
+    <header><h2 id="creditsh">Müəlliflər</h2><form method="dialog"><button>Bağla</button></form></header>
+    <div id="src">
+      <h3>Şəhər</h3>
+      <p>Xəritəni <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, Overture Maps Foundation və Microsoft ML Buildings (ODbL) məlumatları əsasında hazırladıq. Relyef üçün Mapzen/Tilezen Terrain Tiles və <a href="https://step.esa.int/auxdata/dem/SRTMGL1/" target="_blank" rel="noopener">NASA SRTMGL1 v003</a> məlumatlarını birləşdirdik.</p>
+      <p>Bina hündürlükləri üçün Che və həmmüəlliflərinin <a href="https://doi.org/10.5281/zenodo.15487006" target="_blank" rel="noopener">3D-GloBFP</a> təxminlərini (2020) Overture konturlarına uyğunlaşdırdıq və 0,1 metrə yuvarlaqlaşdırdıq. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p>Peyk rəngləri üçün <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless https://cloudless.eox.at</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017). Sahil maskası və rənglər uyğunlaşdırılıb. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p>Bakının memarlıq abidələri və binaları üçün 3D modellər <a href="https://github.com/alexwohlbruck/landmarks" target="_blank" rel="noopener">OnlyHudson · Landmarks</a> kolleksiyasındandır (CC0).</p>
+      <h3>Personajlar və materiallar</h3>
+      <p>İnsan modelləri Microsoft Rocketbox (MIT), fasad teksturaları <a href="https://github.com/perezjoan/opengeoworld/tree/main/apps/web/assets/facades" target="_blank" rel="noopener">OpenGeoWorld</a> (CC0), digər teksturalar ambientCG və Poly Haven (CC0) kolleksiyalarındandır.</p>
+      <p>HDRI üçün Greg Zaalın <a href="https://polyhaven.com/a/potsdamer_platz" target="_blank" rel="noopener">Potsdamer Platz · Poly Haven</a> panoramasından istifadə etdik (CC0).</p>
+      <h3>Nəqliyyat</h3>
+      <p>Sketchfab modellərini sadələşdirdik və rənglərini dəyişdik. Modellər <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> lisenziyası ilə paylaşılıb.</p>
+      <ul><li><a href="https://sketchfab.com/3d-models/lada-2107-55bd23c141284e758e4eacc01df14037" target="_blank" rel="noopener">Lada 2107</a><span>Aslan</span></li>
+        <li><a href="https://sketchfab.com/3d-models/mercedes-e-class-w212-119c5e10733142b197aa53b86f6aeb04" target="_blank" rel="noopener">Mercedes E Class W212</a><span>Peter_D</span></li>
+        <li><a href="https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46" target="_blank" rel="noopener">BMW E34 [stance style]</a><span>Myedsu</span></li>
+        <li><a href="https://sketchfab.com/3d-models/priora-1551b8223bdf4d78ab3e8e568530836d" target="_blank" rel="noopener">Priora</a><span>blender aboba</span></li>
+        <li><a href="https://sketchfab.com/3d-models/lada-niva-26ebf5872bce4ff4ad2baee41882d6b2" target="_blank" rel="noopener">Lada Niva</a><span>Greg McKechnie</span></li>
+        <li><a href="https://sketchfab.com/3d-models/daewoo-nexia-2-046bb8f994c3472393551ac7f729a477" target="_blank" rel="noopener">Daewoo Nexia 2</a><span>Q.SARDOR</span></li>
+        <li><a href="https://sketchfab.com/3d-models/mercedes-benz-s-class-w221-f10a5fbaeb13423ebbd3ae8d25b8cb84" target="_blank" rel="noopener">Mercedes- Benz S Class W221</a><span>Nieve5677</span></li>
+        <li><a href="https://sketchfab.com/3d-models/mersedes-benz-s65-w222-f42d9d13b0404b5b9a2302a4c590a94d" target="_blank" rel="noopener">Mersedes-Benz s65 w222</a><span>Black Snow</span></li>
+        <li><a href="https://sketchfab.com/3d-models/mersedes-benz-g63-amg-e5e2a1d2238048a1a494b3df983c16bb" target="_blank" rel="noopener">Mersedes-Benz G63 AMG</a><span>Black Snow</span></li>
+        <li><a href="https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d" target="_blank" rel="noopener">BMW E39 Free</a><span>Black Snow</span></li>
+        <li><a href="https://sketchfab.com/3d-models/bmw-m5-e60-02b103c91e0947cb940a769851e69dd6" target="_blank" rel="noopener">BMW M5 (E60)</a><span>Mona x Supercars</span></li>
+        <li><a href="https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109" target="_blank" rel="noopener">2017 Chevrolet Cruze LTZ</a><span>Ddiaz Design</span></li>
+        <li><a href="https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544" target="_blank" rel="noopener">Toyota Camry 2020</a><span>ItsDiyor</span></li>
+        <li><a href="https://sketchfab.com/3d-models/toyota-land-cruiser-j200-2017-374e85a6e18743429f6d9c0e7bbffb3c" target="_blank" rel="noopener">Toyota Land Cruiser J200 2017</a><span>David_Holiday</span></li>
+        <li><a href="https://sketchfab.com/3d-models/2010-land-rover-range-rover-supercharged-dd8455bdfa3247feb906145fa2abca03" target="_blank" rel="noopener">2010 Land Rover Range Rover Supercharged</a><span>Randomness</span></li>
+        <li><a href="https://sketchfab.com/3d-models/gaz-322132-48d9f765ae454cab9c527029f8b86a51" target="_blank" rel="noopener">Gaz 322132</a><span>Ford mondeo</span></li>
+        <li><a href="https://sketchfab.com/3d-models/lti-tx4-london-taxi-9e57abf043744b86adbbc96083da637b" target="_blank" rel="noopener">LTI TX4 London Taxi</a><span>Nieve5677</span></li>
+        <li><a href="https://sketchfab.com/3d-models/toyota-prius-2012-04eaf6b288cc466785365b7d985e3b29" target="_blank" rel="noopener">Toyota Prius 2012</a><span>Doz3</span></li>
+        <li><a href="https://sketchfab.com/3d-models/2013-hyundai-accent-8270bf067a5247f687b2d38b3b1eae39" target="_blank" rel="noopener">2013 Hyundai Accent</a><span>Dave Love SketchFab</span></li>
+        <li><a href="https://sketchfab.com/3d-models/2011-alpina-b5-biturbo-f10-1bbc44f148a24da8aeea139ef07f2040" target="_blank" rel="noopener">2011 Alpina B5 BiTurbo (F10)</a><span>tonielpro520</span></li>
+        <li><a href="https://sketchfab.com/3d-models/2025-solaris-urbino-105-e0923c9c9ce544988803e4c4077c87ac" target="_blank" rel="noopener">2025 Solaris Urbino 10.5</a><span>tonielpro520</span></li></ul>
+    </div>
+  </dialog>
+</body>
+</html>
